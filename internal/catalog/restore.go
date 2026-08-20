@@ -7,7 +7,7 @@ func (store *Store) Restore(snapshot Snapshot) {
 		store.SaveRecord(CloneRecord(record))
 	}
 	for _, collection := range snapshot.Collections {
-		store.SaveCollection(collection)
+		store.SaveCollection(CloneCollection(collection))
 	}
 }
 func (store *Store) ReplaceRecords(records []domain.Record) {

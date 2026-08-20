@@ -23,3 +23,5 @@ func RecordIDs(records []domain.Record) []string {
 	}
 	return ids
 }
+
+func CloneCollection(collection domain.Collection) domain.Collection { return collection }

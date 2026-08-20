@@ -12,7 +12,6 @@ func (store *Store) Collections() []domain.Collection {
 	defer store.mu.RUnlock()
 	result := make([]domain.Collection, 0, len(store.collections))
 	for _, collection := range store.collections {
-		collection.RecordIDs = append([]string(nil), collection.RecordIDs...)
 		result = append(result, collection)
 	}
 	sort.Slice(result, func(left, right int) bool { return result[left].ID < result[right].ID })

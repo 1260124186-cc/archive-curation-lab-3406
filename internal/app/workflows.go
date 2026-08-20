@@ -69,3 +69,7 @@ func (application *Application) PublishWorkflow() (domain.Publication, error) {
 	_ = metrics.Summarize(application.Store.Records())
 	return publication, nil
 }
+
+func (application *Application) ExportSnapshot() catalog.Snapshot {
+	return application.Store.Snapshot()
+}
