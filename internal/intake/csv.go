@@ -2,6 +2,7 @@ package intake
 
 import (
 	"encoding/csv"
+	"fmt"
 	"io"
 	"strings"
 )
@@ -12,9 +13,9 @@ func ParseCSV(reader io.Reader) ([]BatchItem, error) {
 		return nil, err
 	}
 	result := make([]BatchItem, 0, len(records))
-	for _, row := range records {
+	for rowNumber, row := range records {
 		if !completeRow(row) {
-			continue
+			return nil, fmt.Errorf("malformed CSV row %d: expected title,source,summary,tags", rowNumber+1)
 		}
 		result = append(result, BatchItem{Title: row[0], Source: row[1], Summary: row[2], Tags: SplitTags(row[3])})
 	}
@@ -28,4 +29,8 @@ func FormatCSV(items []BatchItem) string {
 	}
 	writer.Flush()
 	return builder.String()
+}
+
+func completeRow(row []string) bool {
+	return len(row) == 4
 }
