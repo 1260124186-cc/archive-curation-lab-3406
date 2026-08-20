@@ -13,14 +13,15 @@ const (
 )
 
 type Record struct {
-	ID          string
-	Title       string
-	Source      string
-	Summary     string
-	Tags        []string
-	Status      RecordStatus
-	SubmittedAt time.Time
-	RevisedAt   time.Time
+	ID           string
+	Title        string
+	Source       string
+	Summary      string
+	Tags         []string
+	Status       RecordStatus
+	SubmittedAt  time.Time
+	RevisedAt    time.Time
+	ReviewTaskID string
 }
 
 type Collection struct {

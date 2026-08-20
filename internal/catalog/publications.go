@@ -14,7 +14,7 @@ func (store *Store) AcceptedRecords(ids []string) []domain.Record {
 	accepted := make([]domain.Record, 0, len(ids))
 	for _, id := range ids {
 		record, ok := store.records[id]
-		if ok && record.Status == domain.Accepted {
+		if ok && record.Status == domain.Accepted && record.ReviewTaskID == "" {
 			accepted = append(accepted, record)
 		}
 	}

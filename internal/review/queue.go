@@ -14,10 +14,14 @@ type Queue struct {
 
 func NewQueue() *Queue { return &Queue{tasks: make(map[string]domain.ReviewTask)} }
 
+func TaskID(recordID string) string {
+	return fmt.Sprintf("review-%s", recordID)
+}
+
 func (queue *Queue) Enqueue(recordID string) domain.ReviewTask {
 	queue.mu.Lock()
 	defer queue.mu.Unlock()
-	task := domain.ReviewTask{ID: fmt.Sprintf("review-%s", recordID), RecordID: recordID, State: "open"}
+	task := domain.ReviewTask{ID: TaskID(recordID), RecordID: recordID, State: "open"}
 	queue.tasks[task.ID] = task
 	return task
 }

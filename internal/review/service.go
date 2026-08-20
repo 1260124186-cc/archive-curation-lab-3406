@@ -20,7 +20,10 @@ func (service *Service) Request(recordID string) (domain.ReviewTask, error) {
 	if record.Status != domain.Pending {
 		return domain.ReviewTask{}, domain.ErrNotReviewable
 	}
-	return service.queue.Enqueue(recordID), nil
+	task := service.queue.Enqueue(recordID)
+	record.ReviewTaskID = task.ID
+	service.store.SaveRecord(record)
+	return task, nil
 }
 
 func (service *Service) Decide(recordID string, accept bool, reason string) error {
