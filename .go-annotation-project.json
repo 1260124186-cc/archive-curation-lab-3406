@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "archive-curation-lab",
+  "summary": "用于接收、复核和发布研究档案材料的本地策展服务",
+  "user_roles": ["采集馆员", "策展编辑", "审阅者"],
+  "entities": ["记录", "主题集合", "复核任务", "发布清单"],
+  "workflows": [
+    {"id":"intake-record","name":"接收档案记录","actor":"采集馆员","entry":"archivectl workflow intake","steps":["规范化记录","创建待复核任务"],"success":"记录进入复核队列","failure":"无效摘要被拒绝","verification":"CLI 输出 intake complete"},
+    {"id":"review-record","name":"复核档案记录","actor":"审阅者","entry":"archivectl workflow review","steps":["领取复核任务","写入接受决议"],"success":"记录变为通过状态","failure":"缺少证据时退回","verification":"CLI 输出 review accepted"},
+    {"id":"publish-collection","name":"发布主题集合","actor":"策展编辑","entry":"archivectl workflow publish","steps":["选择通过记录","生成公开清单"],"success":"清单包含可见条目","failure":"没有通过记录时阻止发布","verification":"CLI 输出 publish complete"}
+  ],
+  "module_plan": [
+    {"package":"internal/intake","workflow_ids":["intake-record"]},
+    {"package":"internal/review","workflow_ids":["review-record"]},
+    {"package":"internal/publish","workflow_ids":["publish-collection"]},
+    {"package":"internal/app","workflow_ids":["intake-record","review-record","publish-collection"]}
+  ],
+  "interfaces": [
+    {"name":"archivectl workflow intake","workflow_ids":["intake-record"]},
+    {"name":"archivectl workflow review","workflow_ids":["review-record"]},
+    {"name":"archivectl workflow publish","workflow_ids":["publish-collection"]}
+  ]
+}

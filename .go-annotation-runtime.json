@@ -1,0 +1,9 @@
+{
+  "shape":"cli",
+  "cli":{"command":"go run ./cmd/archivectl workflow intake","expect_output":"intake complete"},
+  "workflow_checks":[
+    {"workflow_id":"intake-record","command":"go run ./cmd/archivectl workflow intake","expect_output":"intake complete"},
+    {"workflow_id":"review-record","command":"go run ./cmd/archivectl workflow review","expect_output":"review accepted"},
+    {"workflow_id":"publish-collection","command":"go run ./cmd/archivectl workflow publish","expect_output":"publish complete"}
+  ]
+}

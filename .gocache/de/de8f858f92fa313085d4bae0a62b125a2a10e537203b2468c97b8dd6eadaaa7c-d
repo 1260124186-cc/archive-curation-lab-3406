@@ -1,0 +1,7 @@
+./errors.go
+./metadata.go
+./notes.go
+./record.go
+./transition.go
+./types.go
+./record_test.go

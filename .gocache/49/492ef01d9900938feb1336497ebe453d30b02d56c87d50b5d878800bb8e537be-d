@@ -1,0 +1,8 @@
+./facets.go
+./facets_extra.go
+./highlight.go
+./query.go
+./ranking.go
+./service.go
+./suggest.go
+./tokenize.go

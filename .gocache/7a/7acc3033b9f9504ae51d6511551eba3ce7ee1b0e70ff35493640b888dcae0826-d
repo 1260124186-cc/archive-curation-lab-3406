@@ -1,0 +1,8 @@
+./checksum.go
+./json.go
+./manifest.go
+./markdown.go
+./sections.go
+./service.go
+./validate.go
+./version.go

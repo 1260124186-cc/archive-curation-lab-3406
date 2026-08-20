@@ -1,0 +1,5 @@
+./compare.go
+./percentiles.go
+./quality.go
+./report.go
+./trends.go

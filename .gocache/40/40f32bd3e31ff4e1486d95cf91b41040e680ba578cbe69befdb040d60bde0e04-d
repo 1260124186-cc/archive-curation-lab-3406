@@ -1,0 +1,10 @@
+./clone.go
+./collections.go
+./collections_extra.go
+./export.go
+./filters.go
+./history.go
+./index.go
+./publications.go
+./restore.go
+./store.go

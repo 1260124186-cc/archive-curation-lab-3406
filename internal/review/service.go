@@ -1,0 +1,40 @@
+package review
+
+import (
+	"example.com/archive-curation-lab/internal/catalog"
+	"example.com/archive-curation-lab/internal/domain"
+)
+
+type Service struct {
+	store *catalog.Store
+	queue *Queue
+}
+
+func New(store *catalog.Store, queue *Queue) *Service { return &Service{store: store, queue: queue} }
+
+func (service *Service) Request(recordID string) (domain.ReviewTask, error) {
+	record, ok := service.store.Record(recordID)
+	if !ok {
+		return domain.ReviewTask{}, domain.ErrRecordNotFound
+	}
+	if record.Status != domain.Pending {
+		return domain.ReviewTask{}, domain.ErrNotReviewable
+	}
+	return service.queue.Enqueue(recordID), nil
+}
+
+func (service *Service) Decide(recordID string, accept bool, reason string) error {
+	record, ok := service.store.Record(recordID)
+	if !ok {
+		return domain.ErrRecordNotFound
+	}
+	next := domain.Returned
+	if accept {
+		next = domain.Accepted
+	}
+	if err := domain.Transition(&record, next); err != nil {
+		return err
+	}
+	service.store.SaveRecord(record)
+	return nil
+}

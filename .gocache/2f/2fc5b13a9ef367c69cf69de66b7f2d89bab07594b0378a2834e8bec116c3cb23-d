@@ -1,0 +1,6 @@
+./json.go
+./manifest.go
+./sections.go
+./service.go
+./validate.go
+./version.go
