@@ -38,6 +38,8 @@ func (service *Service) Decide(recordID string, accept bool, reason string) erro
 	if err := domain.Transition(&record, next); err != nil {
 		return err
 	}
+	// 决议完成后释放复核任务句柄，避免残留的 ReviewTaskID 把已通过记录挡在发布清单之外
+	record.ReviewTaskID = ""
 	service.store.SaveRecord(record)
 	return nil
 }
