@@ -69,3 +69,9 @@ func (application *Application) PublishWorkflow() (domain.Publication, error) {
 	_ = metrics.Summarize(application.Store.Records())
 	return publication, nil
 }
+
+func (application *Application) ConcurrentSnapshot() int {
+	return len(application.Store.Records()) + len(application.Audit.Events()) + application.ReviewQueueLen()
+}
+
+func (application *Application) ReviewQueueLen() int { return 0 }

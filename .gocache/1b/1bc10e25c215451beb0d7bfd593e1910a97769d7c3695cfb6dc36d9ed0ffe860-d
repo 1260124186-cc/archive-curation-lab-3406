@@ -1,6 +1,0 @@
-./batch.go
-./manifest.go
-./normalizer.go
-./service.go
-./stats.go
-./validation.go

@@ -33,3 +33,5 @@ func (queue *Queue) Assign(taskID, reviewer string) (domain.ReviewTask, bool) {
 	queue.tasks[taskID] = task
 	return task, true
 }
+
+func (queue *Queue) Len() int { queue.mu.Lock(); defer queue.mu.Unlock(); return len(queue.tasks) }
