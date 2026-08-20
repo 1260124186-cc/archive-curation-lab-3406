@@ -3,7 +3,9 @@ package domain
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"strings"
+	"time"
 )
 
 func StableID(prefix, value string) string {
@@ -21,4 +23,8 @@ func ValidIdentifier(value string) bool {
 		return false
 	}
 	return !strings.ContainsAny(value, " /\\\n\t")
+}
+
+func TimestampID(prefix string, at time.Time) string {
+	return prefix + "-" + fmt.Sprint(at.Unix())
 }

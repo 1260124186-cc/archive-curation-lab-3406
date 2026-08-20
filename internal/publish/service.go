@@ -1,7 +1,6 @@
 package publish
 
 import (
-	"fmt"
 	"time"
 
 	"example.com/archive-curation-lab/internal/catalog"
@@ -30,7 +29,7 @@ func (service *Service) Publish(collectionID string) (domain.Publication, error)
 	for index, record := range records {
 		ids[index] = record.ID
 	}
-	publication := domain.Publication{ID: fmt.Sprintf("pub-%d", service.clock().UnixNano()), CollectionID: collectionID, RecordIDs: ids, PublishedAt: service.clock()}
+	publication := domain.Publication{ID: domain.TimestampID("pub", service.clock()), CollectionID: collectionID, RecordIDs: ids, PublishedAt: service.clock()}
 	service.store.SavePublication(publication)
 	service.store.MarkPublished(ids)
 	return publication, nil

@@ -8,16 +8,22 @@ import (
 )
 
 type Queue struct {
-	mu    sync.Mutex
-	tasks map[string]domain.ReviewTask
+	mu        sync.Mutex
+	tasks     map[string]domain.ReviewTask
+	taskOrder []string
 }
 
-func NewQueue() *Queue { return &Queue{tasks: make(map[string]domain.ReviewTask)} }
+func NewQueue() *Queue {
+	return &Queue{tasks: make(map[string]domain.ReviewTask), taskOrder: make([]string, 0)}
+}
 
 func (queue *Queue) Enqueue(recordID string) domain.ReviewTask {
 	queue.mu.Lock()
 	defer queue.mu.Unlock()
 	task := domain.ReviewTask{ID: fmt.Sprintf("review-%s", recordID), RecordID: recordID, State: "open"}
+	if _, exists := queue.tasks[task.ID]; !exists {
+		queue.taskOrder = append(queue.taskOrder, task.ID)
+	}
 	queue.tasks[task.ID] = task
 	return task
 }

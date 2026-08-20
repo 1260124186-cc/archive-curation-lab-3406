@@ -1,4 +1,4 @@
-# archive-curation-lab-3406 Docker 交付说明
+# archive-curation-lab__005 Docker 交付说明
 
 ## 项目概览
 - 档案策展实验室帮助研究馆员接收田野记录、组织主题集合、完成同行复核，并把可公开材料编入展览清单。它不依赖在线服务，适合本地演示和测试。
@@ -20,8 +20,8 @@ go run ./cmd/archivectl
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh archive-curation-lab-3406-benzhi linux/amd64
-docker run --rm -it archive-curation-lab-3406-benzhi bash
+./build_benzhi_docker.sh archive-curation-lab__005-benzhi linux/amd64
+docker run --rm -it archive-curation-lab__005-benzhi bash
 ```
 
 ## 环境

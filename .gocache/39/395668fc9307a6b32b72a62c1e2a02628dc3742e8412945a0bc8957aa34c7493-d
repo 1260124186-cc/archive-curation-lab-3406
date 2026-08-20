@@ -1,0 +1,4 @@
+./coverage.go
+./workflows.go
+./workflows_state_test.go
+./workflows_test.go

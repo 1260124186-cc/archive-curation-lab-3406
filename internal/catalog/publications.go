@@ -32,3 +32,14 @@ func (store *Store) MarkPublished(ids []string) {
 		}
 	}
 }
+
+func (store *Store) Publications() []domain.Publication {
+	store.mu.RLock()
+	defer store.mu.RUnlock()
+	result := make([]domain.Publication, 0, len(store.publications))
+	for _, publication := range store.publications {
+		publication.RecordIDs = append([]string(nil), publication.RecordIDs...)
+		result = append(result, publication)
+	}
+	return result
+}
