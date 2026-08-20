@@ -1,8 +1,0 @@
-./batch.go
-./csv.go
-./limits.go
-./manifest.go
-./normalizer.go
-./service.go
-./stats.go
-./validation.go

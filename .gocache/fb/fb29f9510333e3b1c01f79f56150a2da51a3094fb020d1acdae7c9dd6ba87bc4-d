@@ -1,6 +1,0 @@
-./facets.go
-./highlight.go
-./query.go
-./ranking.go
-./service.go
-./tokenize.go

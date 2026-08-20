@@ -32,3 +32,9 @@ func (store *Store) MarkPublished(ids []string) {
 		}
 	}
 }
+
+func (store *Store) PublicationCount() int {
+	store.mu.RLock()
+	defer store.mu.RUnlock()
+	return len(store.publications)
+}

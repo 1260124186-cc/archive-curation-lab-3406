@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"time"
 
 	"example.com/archive-curation-lab/internal/audit"
@@ -68,4 +69,14 @@ func (application *Application) PublishWorkflow() (domain.Publication, error) {
 	application.Audit.Add("publish", publication.ID, "manifest created", application.now())
 	_ = metrics.Summarize(application.Store.Records())
 	return publication, nil
+}
+
+func (application *Application) PublishWorkflowContext(ctx context.Context) (domain.Publication, error) {
+	record, err := application.ReviewWorkflow()
+	if err != nil {
+		return domain.Publication{}, err
+	}
+	collection := domain.Collection{ID: "col-context", Name: "可取消集合", Theme: "迁徙口述资料", RecordIDs: []string{record.ID}}
+	application.Store.SaveCollection(collection)
+	return application.Publish.PublishContext(ctx, collection.ID)
 }

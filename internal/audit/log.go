@@ -31,3 +31,5 @@ func (log *Log) Events() []Event {
 	copy(result, log.events)
 	return result
 }
+
+func (log *Log) Empty() bool { return len(log.Events()) == 0 }
