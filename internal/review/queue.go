@@ -15,8 +15,6 @@ type Queue struct {
 func NewQueue() *Queue { return &Queue{tasks: make(map[string]domain.ReviewTask)} }
 
 func (queue *Queue) Enqueue(recordID string) domain.ReviewTask {
-	queue.mu.Lock()
-	defer queue.mu.Unlock()
 	task := domain.ReviewTask{ID: fmt.Sprintf("review-%s", recordID), RecordID: recordID, State: "open"}
 	queue.tasks[task.ID] = task
 	return task

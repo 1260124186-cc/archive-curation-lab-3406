@@ -19,8 +19,6 @@ func NewStore() *Store {
 }
 
 func (store *Store) SaveRecord(record domain.Record) {
-	store.mu.Lock()
-	defer store.mu.Unlock()
 	store.records[record.ID] = record
 }
 

@@ -19,8 +19,6 @@ type Log struct {
 func New() *Log { return &Log{} }
 
 func (log *Log) Add(action, subject, detail string, at time.Time) {
-	log.mu.Lock()
-	defer log.mu.Unlock()
 	log.events = append(log.events, Event{At: at, Action: action, Subject: subject, Detail: detail})
 }
 

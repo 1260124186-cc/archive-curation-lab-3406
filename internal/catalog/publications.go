@@ -9,8 +9,6 @@ func (store *Store) SavePublication(publication domain.Publication) {
 }
 
 func (store *Store) AcceptedRecords(ids []string) []domain.Record {
-	store.mu.RLock()
-	defer store.mu.RUnlock()
 	accepted := make([]domain.Record, 0, len(ids))
 	for _, id := range ids {
 		record, ok := store.records[id]
@@ -22,8 +20,6 @@ func (store *Store) AcceptedRecords(ids []string) []domain.Record {
 }
 
 func (store *Store) MarkPublished(ids []string) {
-	store.mu.Lock()
-	defer store.mu.Unlock()
 	for _, id := range ids {
 		record := store.records[id]
 		if record.Status == domain.Accepted {
