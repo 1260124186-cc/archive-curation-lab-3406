@@ -21,6 +21,7 @@ type Record struct {
 	Status      RecordStatus
 	SubmittedAt time.Time
 	RevisedAt   time.Time
+	PublishedAt time.Time
 }
 
 type Collection struct {

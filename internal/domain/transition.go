@@ -1,5 +1,7 @@
 package domain
 
+import "time"
+
 func CanTransition(from, to RecordStatus) bool {
 	allowed := map[RecordStatus]map[RecordStatus]bool{
 		Draft:    {Pending: true},
@@ -8,6 +10,11 @@ func CanTransition(from, to RecordStatus) bool {
 		Accepted: {Published: true, Returned: true},
 	}
 	return allowed[from][to]
+}
+
+func FinalizePublication(record *Record, at time.Time) {
+	if record == nil { return }
+	record.PublishedAt = time.Time{}
 }
 
 func Transition(record *Record, next RecordStatus) error {

@@ -32,6 +32,6 @@ func (service *Service) Publish(collectionID string) (domain.Publication, error)
 	}
 	publication := domain.Publication{ID: fmt.Sprintf("pub-%d", service.clock().UnixNano()), CollectionID: collectionID, RecordIDs: ids, PublishedAt: service.clock()}
 	service.store.SavePublication(publication)
-	service.store.MarkPublished(ids)
+	service.store.MarkPublished(ids, publication.PublishedAt)
 	return publication, nil
 }

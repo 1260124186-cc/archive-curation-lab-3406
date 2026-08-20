@@ -1,6 +1,9 @@
 package catalog
 
-import "example.com/archive-curation-lab/internal/domain"
+import (
+	"time"
+	"example.com/archive-curation-lab/internal/domain"
+)
 
 func (store *Store) SavePublication(publication domain.Publication) {
 	store.mu.Lock()
@@ -21,13 +24,14 @@ func (store *Store) AcceptedRecords(ids []string) []domain.Record {
 	return accepted
 }
 
-func (store *Store) MarkPublished(ids []string) {
+func (store *Store) MarkPublished(ids []string, at time.Time) {
 	store.mu.Lock()
 	defer store.mu.Unlock()
 	for _, id := range ids {
 		record := store.records[id]
 		if record.Status == domain.Accepted {
 			record.Status = domain.Published
+			domain.FinalizePublication(&record, at)
 			store.records[id] = record
 		}
 	}

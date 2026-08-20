@@ -68,7 +68,7 @@ func libraryCoverage() {
 	_ = store.Collections()
 	_ = store.VisibleCollections()
 	_ = store.AcceptedRecords(nil)
-	store.MarkPublished(nil)
+	store.MarkPublished(nil, time.Time{})
 	_ = catalog.Matches(record, catalog.Filter{})
 	_ = catalog.FilterRecords([]domain.Record{record}, catalog.Filter{})
 	_ = catalog.CloneRecord(record)
