@@ -21,12 +21,10 @@ func ValidateRecord(record Record) error {
 }
 
 func NormalizeTags(tags []string) []string {
-	seen := make(map[string]bool)
 	result := make([]string, 0, len(tags))
 	for _, tag := range tags {
-		value := strings.ToLower(strings.TrimSpace(tag))
-		if value != "" && !seen[value] {
-			seen[value] = true
+		value := strings.TrimSpace(tag)
+		if value != "" {
 			result = append(result, value)
 		}
 	}

@@ -8,12 +8,12 @@ import (
 )
 
 func Suggestions(records []domain.Record, prefix string, limit int) []string {
-	prefix = strings.ToLower(strings.TrimSpace(prefix))
+	prefix = strings.TrimSpace(prefix)
 	seen := map[string]bool{}
 	result := make([]string, 0)
 	for _, record := range records {
 		for _, tag := range record.Tags {
-			if strings.HasPrefix(strings.ToLower(tag), prefix) && !seen[tag] {
+			if strings.HasPrefix(tag, prefix) && !seen[tag] {
 				seen[tag] = true
 				result = append(result, tag)
 			}

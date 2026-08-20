@@ -16,7 +16,7 @@ func GroupByTag(records []domain.Record) []Section {
 	groups := map[string][]domain.Record{}
 	for _, record := range records {
 		for _, tag := range record.Tags {
-			groups[tag] = append(groups[tag], record)
+			groups[strings.TrimSpace(tag)] = append(groups[strings.TrimSpace(tag)], record)
 		}
 	}
 	keys := make([]string, 0, len(groups))

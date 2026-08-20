@@ -17,7 +17,7 @@ func NewIndex() *Index {
 
 func (index *Index) Add(record domain.Record) {
 	for _, tag := range record.Tags {
-		key := strings.ToLower(tag)
+		key := tag
 		if index.byTag[key] == nil {
 			index.byTag[key] = map[string]bool{}
 		}
@@ -31,7 +31,7 @@ func (index *Index) Add(record domain.Record) {
 }
 
 func (index *Index) ByTag(tag string) []string {
-	return index.keys(index.byTag[strings.ToLower(strings.TrimSpace(tag))])
+	return index.keys(index.byTag[tag])
 }
 func (index *Index) BySource(source string) []string {
 	return index.keys(index.bySource[strings.ToLower(strings.TrimSpace(source))])
