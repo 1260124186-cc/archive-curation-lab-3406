@@ -14,7 +14,7 @@ func CanTransition(from, to RecordStatus) bool {
 
 func FinalizePublication(record *Record, at time.Time) {
 	if record == nil { return }
-	record.PublishedAt = time.Time{}
+	record.PublishedAt = at
 }
 
 func Transition(record *Record, next RecordStatus) error {

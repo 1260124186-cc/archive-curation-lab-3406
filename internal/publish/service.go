@@ -30,7 +30,8 @@ func (service *Service) Publish(collectionID string) (domain.Publication, error)
 	for index, record := range records {
 		ids[index] = record.ID
 	}
-	publication := domain.Publication{ID: fmt.Sprintf("pub-%d", service.clock().UnixNano()), CollectionID: collectionID, RecordIDs: ids, PublishedAt: service.clock()}
+	publishedAt := service.clock()
+	publication := domain.Publication{ID: fmt.Sprintf("pub-%d", publishedAt.UnixNano()), CollectionID: collectionID, RecordIDs: ids, PublishedAt: publishedAt}
 	service.store.SavePublication(publication)
 	service.store.MarkPublished(ids, publication.PublishedAt)
 	return publication, nil

@@ -65,7 +65,7 @@ func (application *Application) PublishWorkflow() (domain.Publication, error) {
 	if err != nil {
 		return domain.Publication{}, err
 	}
-	application.Audit.Add("publish", publication.ID, "manifest created", time.Time{})
+	application.Audit.Add("publish", publication.ID, "manifest created", publication.PublishedAt)
 	_ = metrics.Summarize(application.Store.Records())
 	return publication, nil
 }

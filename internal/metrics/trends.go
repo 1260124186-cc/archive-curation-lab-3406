@@ -16,7 +16,7 @@ func PublishedByDay(records []domain.Record) []DayCount {
 	counts := make(map[time.Time]int)
 	for _, record := range records {
 		if record.Status == domain.Published {
-			day := record.RevisedAt.Truncate(24 * time.Hour)
+			day := record.PublishedAt.Truncate(24 * time.Hour)
 			counts[day]++
 		}
 	}
