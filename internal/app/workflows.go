@@ -59,7 +59,7 @@ func (application *Application) PublishWorkflow() (domain.Publication, error) {
 	if err != nil {
 		return domain.Publication{}, err
 	}
-	collection := domain.Collection{ID: "col-seasonal-routes", Name: "季节性路径档案", Theme: "迁徙口述资料", RecordIDs: []string{record.ID}}
+	collection := domain.Collection{ID: "col-" + record.ID, Name: "季节性路径档案", Theme: "迁徙口述资料", RecordIDs: []string{record.ID}}
 	application.Store.SaveCollection(collection)
 	publication, err := application.Publish.Publish(collection.ID)
 	if err != nil {
