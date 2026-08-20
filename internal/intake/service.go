@@ -19,7 +19,10 @@ func New(store *catalog.Store, clock func() time.Time) *Service {
 }
 
 func (service *Service) Submit(title, source, summary string, tags []string) (domain.Record, error) {
-	id := fmt.Sprintf("rec-%d", service.clock().UnixNano())
+	id := domain.RecordID(title, source)
+	if id == "" {
+		id = fmt.Sprintf("rec-%d", service.clock().UnixNano())
+	}
 	record, err := domain.NewRecord(id, title, source, summary, tags, service.clock())
 	if err != nil {
 		return domain.Record{}, err

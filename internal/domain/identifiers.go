@@ -11,7 +11,7 @@ func StableID(prefix, value string) string {
 	return prefix + "-" + hex.EncodeToString(digest[:6])
 }
 
-func RecordID(title, source string) string   { return StableID("rec", title+"|"+source) }
+func RecordID(title, source string) string   { return StableID("rec", strings.TrimSpace(source)) }
 func CollectionID(name, theme string) string { return StableID("col", name+"|"+theme) }
 func PublicationID(collection string) string { return StableID("pub", collection) }
 

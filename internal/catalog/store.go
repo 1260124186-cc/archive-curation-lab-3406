@@ -21,7 +21,29 @@ func NewStore() *Store {
 func (store *Store) SaveRecord(record domain.Record) {
 	store.mu.Lock()
 	defer store.mu.Unlock()
+	if previous, exists := store.records[record.ID]; exists {
+		record.SubmittedAt = previous.SubmittedAt
+		record.Tags = mergeTags(previous.Tags, record.Tags)
+	}
 	store.records[record.ID] = record
+}
+
+func mergeTags(previous, current []string) []string {
+	merged := make([]string, 0, len(previous)+len(current))
+	merged = append(merged, previous...)
+	for _, tag := range current {
+		seen := false
+		for _, existing := range merged {
+			if existing == tag {
+				seen = true
+				break
+			}
+		}
+		if !seen {
+			merged = append(merged, tag)
+		}
+	}
+	return merged
 }
 
 func (store *Store) Record(id string) (domain.Record, bool) {
