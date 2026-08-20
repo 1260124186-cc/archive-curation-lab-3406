@@ -9,14 +9,22 @@ import (
 
 func Suggestions(records []domain.Record, prefix string, limit int) []string {
 	prefix = strings.TrimSpace(prefix)
+	needle := strings.ToLower(prefix)
 	seen := map[string]bool{}
 	result := make([]string, 0)
 	for _, record := range records {
 		for _, tag := range record.Tags {
-			if strings.HasPrefix(tag, prefix) && !seen[tag] {
-				seen[tag] = true
-				result = append(result, tag)
+			// Tags are stored canonically (lower-cased, trimmed), so matching
+			// against the lower-cased prefix keeps suggestions stable across
+			// case and whitespace variants of the same topic.
+			if !strings.HasPrefix(strings.ToLower(tag), needle) {
+				continue
 			}
+			if seen[tag] {
+				continue
+			}
+			seen[tag] = true
+			result = append(result, tag)
 		}
 	}
 	sort.Strings(result)

@@ -14,9 +14,25 @@ type Section struct {
 
 func GroupByTag(records []domain.Record) []Section {
 	groups := map[string][]domain.Record{}
+	grouped := map[string]map[string]bool{}
 	for _, record := range records {
 		for _, tag := range record.Tags {
-			groups[strings.TrimSpace(tag)] = append(groups[strings.TrimSpace(tag)], record)
+			heading := canonicalTagHeading(tag)
+			if heading == "" {
+				continue
+			}
+			if groups[heading] == nil {
+				groups[heading] = []domain.Record{}
+				grouped[heading] = map[string]bool{}
+			}
+			// A record carrying duplicate canonical tag variants (for example
+			// "River" and "RIVER") must not be listed twice under the same
+			// topic in the published sections.
+			if grouped[heading][record.ID] {
+				continue
+			}
+			grouped[heading][record.ID] = true
+			groups[heading] = append(groups[heading], record)
 		}
 	}
 	keys := make([]string, 0, len(groups))
@@ -29,6 +45,13 @@ func GroupByTag(records []domain.Record) []Section {
 		sections = append(sections, Section{Heading: key, Entries: groups[key]})
 	}
 	return sections
+}
+
+// canonicalTagHeading mirrors domain.NormalizeTags so published sections share
+// the same case- and whitespace-insensitive identity as the catalog index and
+// the suggestion engine.
+func canonicalTagHeading(tag string) string {
+	return strings.ToLower(strings.TrimSpace(tag))
 }
 
 func RenderSections(sections []Section) string {

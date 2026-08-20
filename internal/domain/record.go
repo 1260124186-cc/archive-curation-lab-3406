@@ -22,11 +22,22 @@ func ValidateRecord(record Record) error {
 
 func NormalizeTags(tags []string) []string {
 	result := make([]string, 0, len(tags))
+	seen := map[string]bool{}
 	for _, tag := range tags {
-		value := strings.TrimSpace(tag)
-		if value != "" {
-			result = append(result, value)
+		value := NormalizeText(tag)
+		if value == "" {
+			continue
 		}
+		// Tags are case- and whitespace-insensitive identifiers: collapse
+		// variants such as "River", "RIVER" and " River " into one canonical
+		// topic at intake time so catalog lookups, suggestions and published
+		// groupings stay stable.
+		key := strings.ToLower(value)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		result = append(result, key)
 	}
 	return result
 }
