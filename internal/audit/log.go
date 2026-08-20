@@ -26,8 +26,8 @@ func (log *Log) Add(action, subject, detail string, at time.Time) {
 
 func (log *Log) Events() []Event {
 	log.mu.RLock()
+	defer log.mu.RUnlock()
 	result := make([]Event, len(log.events))
-	log.mu.RUnlock()
 	copy(result, log.events)
 	return result
 }

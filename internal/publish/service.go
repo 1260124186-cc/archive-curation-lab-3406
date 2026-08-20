@@ -22,16 +22,24 @@ func (service *Service) Publish(collectionID string) (domain.Publication, error)
 	if !ok {
 		return domain.Publication{}, domain.ErrNotPublishable
 	}
-	records := service.store.AcceptedRecords(collection.RecordIDs)
-	if len(records) == 0 {
+	if err := ValidateCollection(collection); err != nil {
 		return domain.Publication{}, domain.ErrNotPublishable
 	}
-	ids := make([]string, len(records))
-	for index, record := range records {
+	publishedAt := service.clock()
+	publication := domain.Publication{ID: fmt.Sprintf("pub-%d", publishedAt.UnixNano()), CollectionID: collectionID, PublishedAt: publishedAt}
+	// Collect accepted records and flip them to published under one lock so a
+	// concurrent review decision cannot shrink the set between the eligibility
+	// check and the marking step. The publication only records ids that were
+	// actually transitioned, keeping the published count consistent with the
+	// store state.
+	published := service.store.PublishAccepted(publication, collection.RecordIDs)
+	if len(published) == 0 {
+		return domain.Publication{}, domain.ErrNotPublishable
+	}
+	ids := make([]string, len(published))
+	for index, record := range published {
 		ids[index] = record.ID
 	}
-	publication := domain.Publication{ID: fmt.Sprintf("pub-%d", service.clock().UnixNano()), CollectionID: collectionID, RecordIDs: ids, PublishedAt: service.clock()}
-	service.store.SavePublication(publication)
-	service.store.MarkPublished(ids)
+	publication.RecordIDs = ids
 	return publication, nil
 }

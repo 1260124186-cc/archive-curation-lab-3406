@@ -33,10 +33,10 @@ func (store *Store) Record(id string) (domain.Record, bool) {
 
 func (store *Store) Records() []domain.Record {
 	store.mu.RLock()
+	defer store.mu.RUnlock()
 	result := make([]domain.Record, 0, len(store.records))
-	store.mu.RUnlock()
 	for _, record := range store.records {
-		result = append(result, record)
+		result = append(result, CloneRecord(record))
 	}
 	sort.Slice(result, func(left, right int) bool { return result[left].ID < result[right].ID })
 	return result
