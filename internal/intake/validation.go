@@ -25,6 +25,7 @@ func CleanTags(tags []string) []string {
 }
 
 func ValidateBatch(item BatchItem) []string {
+	item = normalizeValidationItem(item)
 	errors := make([]string, 0)
 	if !ValidSource(item.Source) {
 		errors = append(errors, "source")
@@ -36,4 +37,10 @@ func ValidateBatch(item BatchItem) []string {
 		errors = append(errors, "summary")
 	}
 	return errors
+}
+
+func normalizeValidationItem(item BatchItem) BatchItem {
+	item.Title = strings.TrimSpace(item.Title)
+	item.Summary = strings.TrimSpace(item.Summary)
+	return item
 }

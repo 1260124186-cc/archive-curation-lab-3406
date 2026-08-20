@@ -22,7 +22,7 @@ type BatchResult struct {
 
 func (service *Service) SubmitBatch(items []BatchItem) BatchResult {
 	result := BatchResult{Created: make([]domain.Record, 0, len(items)), Rejected: make([]string, 0)}
-	for _, item := range items {
+	for _, item := range normalizeBatch(items) {
 		record, err := service.Submit(item.Title, item.Source, item.Summary, item.Tags)
 		if err != nil {
 			result.Rejected = append(result.Rejected, strings.TrimSpace(item.Title))
@@ -44,3 +44,9 @@ func ImportLine(service *Service, line string) (domain.Record, error) {
 func NewBatchStore() *catalog.Store { return catalog.NewStore() }
 
 func FixedClock(at time.Time) func() time.Time { return func() time.Time { return at } }
+
+func normalizeBatch(items []BatchItem) []BatchItem {
+	result := make([]BatchItem, len(items))
+	copy(result, items)
+	return result
+}

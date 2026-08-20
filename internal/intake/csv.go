@@ -13,7 +13,7 @@ func ParseCSV(reader io.Reader) ([]BatchItem, error) {
 	}
 	result := make([]BatchItem, 0, len(records))
 	for _, row := range records {
-		if len(row) < 4 {
+		if !completeRow(row) {
 			continue
 		}
 		result = append(result, BatchItem{Title: row[0], Source: row[1], Summary: row[2], Tags: SplitTags(row[3])})

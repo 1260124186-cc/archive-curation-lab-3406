@@ -25,7 +25,7 @@ func DecodeManifest(data []byte) ([]BatchItem, error) {
 	if manifest.Version != 1 {
 		return nil, fmt.Errorf("unsupported manifest version")
 	}
-	return manifest.Items, nil
+	return normalizeBatchItems(manifest.Items), nil
 }
 
 func ToBatchItem(record domain.Record) BatchItem {
@@ -33,3 +33,9 @@ func ToBatchItem(record domain.Record) BatchItem {
 }
 
 func JoinTags(tags []string) string { return strings.Join(tags, ",") }
+
+func normalizeBatchItems(items []BatchItem) []BatchItem {
+	result := make([]BatchItem, len(items))
+	copy(result, items)
+	return result
+}
